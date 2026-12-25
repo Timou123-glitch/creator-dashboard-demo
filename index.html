@@ -103,7 +103,7 @@ button.bd:hover{text-decoration:underline}
 .tiles{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}.tile{border:1px solid var(--ln);border-radius:12px;padding:7px 14px 8px;min-width:92px;background:var(--cd)}.tile:hover{border-color:var(--ac);background:var(--sunk)}
 .tile b{display:block;font-size:22px;font-weight:800;line-height:1.3}.tile span{font-size:13px;color:var(--ink2)}.tile i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.tile.bad b{color:var(--bad)}.tile.warn b{color:#A85F00}
 .sb{display:flex;gap:2px;height:14px;margin-top:12px}.sb i{border-radius:4px}.sb+.tiles .tile{flex:1 1 100%;display:flex;align-items:baseline;gap:12px;padding:6px 14px}.sb+.tiles .tile b{min-width:42px}.sb+.tiles+.sub{margin-top:11px}
-.say{margin-top:6px;font-size:14px}.plot{width:100%;height:auto;margin-top:8px;overflow:visible}.plot text{font:400 11px var(--txt);fill:var(--ink3)}.gl{stroke:var(--ln)}.bl{stroke:var(--ln2)}.pl{fill:none;stroke:var(--ink3);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.hit{fill:transparent}.hit:hover{fill:rgba(47,85,212,.08)}
+.say{margin-top:6px;font-size:14px}.plot{width:100%;height:auto;margin-top:8px;overflow:visible}.plot text{font:400 11px var(--txt);fill:var(--ink3)}.gl{stroke:var(--ln)}.bl{stroke:var(--ln2)}.pl{fill:none;stroke:var(--ink3);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.fut{fill:var(--sunk)}.hit{fill:transparent}.hit:hover{fill:rgba(47,85,212,.08)}
 .tip{position:absolute;z-index:40;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:9px 13px;font-size:13px;width:168px}.tip .tc{font-weight:600;display:block;margin-bottom:3px;color:#C9D3F2}.tip div{display:flex;align-items:center;gap:7px}.tip div b{font-weight:700}.tip i{width:12px;height:3px;border-radius:2px;flex:none}.tip i.ln{background:#C9D3F2}
 
 .t10{margin-top:9px}.t10 li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 66px;gap:12px;align-items:center;padding:3px 0;font-size:13.5px}.t10 li .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis}.t10 li b{text-align:right;font-weight:600;white-space:nowrap}.br{display:block}.br i{display:block;height:9px;border-radius:0 4px 4px 0;background:var(--s1)}
@@ -148,8 +148,8 @@ button.bd:hover{text-decoration:underline}
 .abc{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}.abh{display:flex;gap:11px;align-items:center}.abh>b{font-size:30px;font-weight:800;line-height:1;color:var(--ac2)}.abh h3{margin:0}.abh .bd{margin-left:auto}.sheet .say{font-size:17px;font-weight:700}
 .stw{margin:10px 6px 0}.stl{position:relative;height:30px;border-bottom:1.5px solid var(--ln2)}.stl i{position:absolute}.stl .t,.stl .c{bottom:5px;width:12px;height:12px;margin-left:-6px}.stl .t,.dt1{background:var(--s1);border-radius:50%}.stl .c,.dt2{background:var(--amber);transform:rotate(45deg) scale(.86);border-radius:2px}.gapb{top:0;bottom:0;background:var(--acs)}.lg i.dt1{border-radius:50%}.sheet .lg i.td{background:var(--acs);opacity:1}
 .sta{position:relative;height:20px;font-size:12.5px;color:var(--ink3)}.sta span{position:absolute;transform:translateX(-50%);white-space:nowrap}.sta span:first-child{transform:none}.sta .k{color:var(--ink);font-weight:700}.sta .e{right:0;transform:none}
-.toast{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 19px;border-radius:99px;z-index:45;font-weight:600;white-space:nowrap;pointer-events:none;animation:drop .28s both}
-@keyframes drop{from{opacity:0;transform:translate(-50%,-10px)}}
+.toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 19px;border-radius:99px;z-index:45;font-weight:600;white-space:nowrap;pointer-events:none;animation:drop .28s both}
+@keyframes drop{from{opacity:0;transform:translate(-50%,10px)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 .enter{animation:rise .28s cubic-bezier(.2,.7,.2,1) both}
@@ -417,6 +417,12 @@ const n0 = n => n.toLocaleString('en-US'), wan = n => n >= 1e4 ? (n / 1e4).toFix
 const hrs = m => { const h = m / 60; return (h >= 10 || h === Math.round(h) ? Math.round(h) : h.toFixed(1)) + ' 小时'; }, dur = m => m >= 60 ? Math.floor(m / 60) + ' 小时' + (m % 60 ? ' ' + m % 60 + ' 分' : '') : m + ' 分钟';
 const pct = (a, b, k = 0) => b ? (a / b * 100).toFixed(k).replace(/\.0$/, '') + '%' : '—', sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const cnt = (a, f) => a.reduce((s, x) => s + (f(x) ? 1 : 0), 0);
+function shares(xs) {
+  const n = sum(xs, x => x); if (!n) return xs.map(() => '—');
+  const e = xs.map(x => x / n * 100), o = e.map((x, i) => i ? Math.floor(x) : +x.toFixed(0));
+  e.map((x, i) => [x - o[i], i]).slice(1).sort((a, b) => b[0] - a[0]).slice(0, 100 - sum(o, x => x)).forEach(([, i]) => o[i]++);
+  return o.map(x => x + '%');
+}
 
 function curRange() {
   const p = PERIODS.find(x => x.k === S.per);
@@ -572,33 +578,36 @@ function alertCard(list, r) {
   return card('预警', { spot: 'alerts', help: isClient() ? '' : 'risk', sub: isClient() ? '有没有要处理的负面内容，点数字看明细。' : '有没有要处理的负面内容，谁可能不发了。点数字看明细。' }, `<div class="ab2 ${right ? '' : 'one'}">${left}${right}</div>`);
 }
 function stateCard(list, r) {
-  const A = agg(list, r), ks = ['act', 'upd', 'none'];
+  const A = agg(list, r), ks = ['act', 'upd', 'none'], sh = shares(ks.map(k => A[k]));
   return card('达人状态', { spot: 'state', sub: `${r.name}里谁在发${TG}，谁在发别的，谁没动静。点数字看名单。` }, `<div class="sb">${ks.map(k => A[k] ? `<i style="flex:${A[k]};background:${C[k]}"></i>` : '').join('')}</div>
-    <div class="tiles">${ks.map(k => tile('slist', k, A[k], `${STN[k]}，${pct(A[k], A.n)}`, '', C[k])).join('')}</div>${A.upd ? `<p class="sub">${nb(`中间这 ${A.upd} 位还在做内容，最容易拉回来。`)}</p>` : ''}`);
+    <div class="tiles">${ks.map((k, i) => tile('slist', k, A[k], `${STN[k]}，${sh[i]}`, '', C[k])).join('')}</div>${A.upd ? `<p class="sub">${nb(`中间这 ${A.upd} 位还在做内容，最容易拉回来。`)}</p>` : ''}`);
 }
 
 const TIPS = {}, nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x / p; return Math.max(1, (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p); };
 function plot(id, o) {
   const W = 400, H = isV() ? 200 : 246, l = 36, b = 20, t = 8, n = o.b.n, bw = (W - l - 2) / n, ih = H - t - b, c = Math.max(3, Math.min(16, bw - 2.2)), now = S.now, idx = Array.from({ length: n }, (_, i) => i), tot = i => sum(o.series, s => s.v[i]);
   const mx = Math.max(1, ...idx.map(i => Math.max(tot(i), o.line ? o.line[i] : 0))), step = nice(mx / 3), top = Math.ceil(mx / step) * step, y = v => t + ih - v / top * ih, cx = i => l + bw * (i + .5), ax = v => v >= 1e4 ? v / 1e4 + ' 万' : v;
-  let g = ''; for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="${v ? 'gl' : 'bl'}"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${ax(v)}</text>`;
+  let g = o.fut && o.fut < n ? `<rect class="fut" x="${(l + bw * o.fut).toFixed(1)}" y="${t}" width="${(bw * (n - o.fut)).toFixed(1)}" height="${ih}"/>` : ''; for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="${v ? 'gl' : 'bl'}"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${ax(v)}</text>`;
   idx.forEach(i => { let at = 0; const tp = o.series.map(s => s.v[i] > 0).lastIndexOf(true); g += `<g${o.today === i ? ' opacity=".45"' : ''}>`;
     o.series.forEach((s, k) => { const v = s.v[i]; if (!v) return; const y1 = y(at), y0 = y(at + v), gap = at && y1 - y0 > 3 ? 1.6 : 0, h = y1 - gap - y0, r = k === tp ? Math.min(3, c / 2, h) : 0, x = cx(i) - c / 2; g += `<path d="M${x.toFixed(1)} ${(y1 - gap).toFixed(1)}V${(y0 + r).toFixed(1)}${r ? `q0 ${-r} ${r} ${-r}` : ''}H${(x + c - r).toFixed(1)}${r ? `q${r} 0 ${r} ${r}` : ''}V${(y1 - gap).toFixed(1)}z" fill="${s.color}"/>`; at += v; }); g += '</g>'; });
   if (o.line) g += `<path d="${idx.map(i => `${i ? 'L' : 'M'}${cx(i).toFixed(1)} ${y(o.line[i]).toFixed(1)}`).join('')}" class="pl"/>`;
   const every = Math.ceil(n / 6); idx.forEach(i => { if (i % every === 0) g += `<text x="${cx(i)}" y="${H - 4}" text-anchor="middle">${md(o.b.d(i))}</text>`; g += `<rect class="hit" x="${(l + bw * i).toFixed(1)}" y="${t}" width="${bw.toFixed(1)}" height="${ih}" data-tip="${id}:${i}"/>`; });
-  TIPS[id] = i => { const d = o.b.d(i), cap = o.b.w > 1 ? `${md(d)} 起 7 天` : md(d); return `<b class="tc">${cap}${o.today === i ? '，今天还没过完' : ''}</b>${o.fut && i >= o.fut ? '' : o.series.map(s => `<div><i style="background:${s.color}"></i><b>${wan(s.v[i])}</b>${s.name}</div>`).join('')}${o.line ? `<div><i class="ln"></i><b>${wan(o.line[i])}</b>${o.ln}</div>` : ''}`; };
+  TIPS[id] = i => { const d = o.b.d(i), cap = o.b.w > 1 ? `${md(d)} 起 7 天` : md(d); return `<b class="tc">${cap}${o.today === i ? '，今天还没过完' : o.fut && i >= o.fut ? '，还没到' : ''}</b>${o.fut && i >= o.fut ? '' : o.series.map(s => `<div><i style="background:${s.color}"></i><b>${wan(s.v[i])}</b>${s.name}</div>`).join('')}${o.line ? `<div><i class="ln"></i><b>${wan(o.line[i])}</b>${o.ln}</div>` : ''}`; };
   return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`;
 }
 const legend = (ss, ln, today) => `<div class="lg s">${ss.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}${ln ? `<span><i class="ln"></i>${ln}</span>` : ''}${today ? '<span><i class="td"></i>今天</span>' : ''}</div>`;
+const soon = (ti, b) => ti >= 0 && ti < b.n - 1 ? '<p class="hint">还没到的日子留空，今天浅色。</p>' : '';
 function trendCard(list, r, q) {
-  const o = trendData(list, r, q), ss = ['long', 'short', 'live'].map(k => ({ name: KIND[k], color: C[k], v: o[k] })), days = Math.max(1, Math.floor((r.b - r.a) / DAY)), A = agg(list, r), B = q && agg(list, q), ti = o.b.w === 1 && r.live ? -r.d0 : -1;
-  return card(`${TG}内容走势`, { spot: 'trend', help: 'trend' }, `<p class="say">${nb(`<span class="nw">${r.live && r.period ? '本期至今' : r.name}共 <b>${A.an}</b> 条，日均 ${(A.an / Math.max(1, (r.b - r.a) / DAY)).toFixed(1)} 条${B ? '；' : ''}</span>${B ? `<span class="nw">${q.name} ${B.an} 条，<b>${chg(A.an, B.an)[0]}</b></span>` : ''}`)}</p>${legend(ss, q && q.name, ti >= 0)}${plot('trend', { b: o.b, series: ss, line: o.prev, ln: q && q.name, today: ti, fut: ti >= 0 ? ti + 1 : 0, aria: `每天发了多少条${TG}内容` })}`);
+  const o = trendData(list, r, q), ss = ['long', 'short', 'live'].map(k => ({ name: KIND[k], color: C[k], v: o[k] })), ti = o.b.w === 1 && r.live ? -r.d0 : -1;
+  const fd = r.live ? -r.d0 : r.d1 - r.d0 + 1, pd = q && q.of ? Math.min(fd, q.of.b - q.of.a + 1) : fd, X = fd && agg(list, { a: r.a, b: r.a + fd * DAY }).an, Z = fd && q ? agg(list, { a: q.a, b: q.a + pd * DAY }).an : 0, av = (x, d) => +(x / d).toFixed(1);
+  const say = fd ? `<span class="nw">${r.live && r.period ? '本期至今' : r.name}${r.live ? `（截至昨天，${fd} 天）` : ''}</span><span class="nw">共 <b>${X}</b> 条，日均 ${av(X, fd)} 条${q ? '；' : ''}</span>${q ? `<span class="nw">${q.name}${r.live && !r.period ? `的同样 ${fd} 天` : ''} ${Z} 条，日均 ${av(Z, pd)} 条，<b>${chg(X / fd, Z / pd)[0]}</b></span>` : ''}` : `今天还没过完，目前 <b>${agg(list, r).an}</b> 条。明天起显示日均和对比。`;
+  return card(`${TG}内容走势`, { spot: 'trend', help: 'trend' }, `<p class="say">${nb(say)}</p>${legend(ss, q && q.name, ti >= 0)}${plot('trend', { b: o.b, series: ss, line: o.prev, ln: q && q.name, today: ti, fut: ti >= 0 ? ti + 1 : 0, aria: `每天发了多少条${TG}内容` })}${soon(ti, o.b)}`);
 }
 function playCard(list, r, q) {
   const daily = S.vmode === 'daily', ti = r.live && r.d1 - r.d0 < 45 ? -r.d0 : -1; let ss, line = null, say, b;
   if (daily) { const g = gainData(list, r, q); b = g.b; line = g.prev; ss = [{ name: '每天新增', color: C.long, v: g.gain }]; const a = sum(g.gain, x => x), len = ti >= 0 ? ti + 1 : b.n, p = line && sum(line.slice(0, len), x => x); say = `<span class="nw">这段时间一共新增 <b>${wan(a)}</b> 次播放${p ? '；' : ''}</span>${p ? `<span class="nw">${q.name}新增 ${wan(p)}，<b>${chg(a, p)[0]}</b></span>` : ''}`; }
   else { const o = trendData(list, r, null); b = o.b; ss = [{ name: '长视频', color: C.long, v: o.vl }, { name: '短视频', color: C.short, v: o.vs }]; say = `这段时间发的视频，到现在一共 <b>${wan(sum(o.vl, x => x) + sum(o.vs, x => x))}</b> 次播放`; }
-  return card('视频播放走势', { spot: 'plays', help: 'plays', tools: chips('vmode', S.vmode, [['pub', '按发布日'], ['daily', '每天新增']]) }, `<p class="say">${nb(say)}</p>${legend(ss, line && q.name, ti >= 0)}${plot('plays', { b, series: ss, line, ln: q && q.name, today: ti, fut: ti >= 0 ? ti + 1 : 0, aria: '每天的视频播放' })}`);
+  return card('视频播放走势', { spot: 'plays', help: 'plays', tools: chips('vmode', S.vmode, [['pub', '按发布日'], ['daily', '每天新增']]) }, `<p class="say">${nb(say)}</p>${legend(ss, line && q.name, ti >= 0)}${plot('plays', { b, series: ss, line, ln: q && q.name, today: ti, fut: ti >= 0 ? ti + 1 : 0, aria: '每天的视频播放' })}${soon(ti, b)}`);
 }
 function home(v) {
   const r = curRange(), q = prevRange(r), list = listNow(); if (!list.length) return nobody();
@@ -687,7 +696,7 @@ function alertPage(v) {
     <div class="subs s2"><span class="lab">来自</span>${chips('asrc', S.asrc, [['all', '全部', base.length], ['creator', '达人本人', n(base, a => a.src === 'creator')], ['cmt', '评论区', n(base, a => a.src === 'cmt'), 'src-cmt']])}<span class="sep"></span><span class="lab">问题</span>${TOPICS.map(t => `<button class="chip" data-act="atp" data-v="${t}" aria-pressed="${S.atp === t}">${t}<i>${n(l1, a => a.topic === t)}</i></button>`).join('')}</div>
     ${l.map(a => alertRow(a)).join('') || `<p class="empty">${S.ast === 'open' ? '没有未处理的预警。没有预警，不等于没有负面。' : '没有符合筛选的预警'}</p>`}`);
 }
-const alertRow = a => `<article class="ar" data-spot="al-${a.id}"><div><p class="a1">${bdg(a.src === 'creator' ? '达人本人' : '评论区', a.src === 'creator' ? 'bad' : 'warn')}${bdg(a.topic, 'plain')}${name(a.c.a)}<span>${esc(a.reason)}</span></p><p class="a2">${pfb(a.pf)}${ttl(a.c)}</p><p class="sub">${nb(`<span class="nw">${when(a.c.d, a.c.h)} 发布，</span><span class="nw">${when(a.d, a.t)} 发现</span>${a.n ? `<span class="nw">，${a.n} 位观众提到</span>` : ''}`)}<button class="lk nw ml" data-act="mail" data-v="${a.id}">看提醒邮件</button></p></div>
+const alertRow = a => `<article class="ar" data-spot="al-${a.id}"><div><p class="a1">${bdg(a.src === 'creator' ? '达人本人' : '评论区', a.src === 'creator' ? 'bad' : 'warn')}${bdg(a.topic, 'plain')}${name(a.c.a)}<span>${esc(a.reason)}</span></p><p class="a2">${pfb(a.pf)}${ttl(a.c)}</p><p class="sub">${nb(`<span class="nw">${when(a.c.d, a.c.h)} 发布，</span><span class="nw">${when(a.d, a.t)} 发现${a.n ? '，' : ''}</span>${a.n ? `<span class="nw">${a.n} 位观众提到</span>` : ''}`)}<button class="lk nw ml" data-act="mail" data-v="${a.id}">看提醒邮件</button></p></div>
   <div class="ax">${isClient() ? (a.status === 'open' ? '' : bdg('已处理', 'ok')) : a.status === 'open' ? `<button class="btn sm ghost" data-act="done" data-v="${a.id}" data-spot="done-${a.id}">标记已处理</button>` : `${bdg('已处理', 'ok')}<small>${a.by}，${when(a.dd, a.dt)}</small><button class="lk" data-act="undo" data-v="${a.id}">撤回</button>`}</div></article>`;
 function riskPart(v, top, X) {
   const f = S.rk, l = f === 'all' ? X.all : X[f], size = v ? 6 : 10;
@@ -725,6 +734,16 @@ function drawer() {
     <nav class="dt">${DT.filter(t => !(cli && t[0] === 'fu')).map(t => `<button data-act="dt" data-v="${t[0]}" data-spot="dt-${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}${t[0] === 'items' ? ` ${its.length}` : ''}</button>`).join('')}</nav><div class="db">${body}</div>`;
 }
 
+const DOC_TAGS = new Set('H1 H2 H3 H4 UL OL LI B STRONG I EM U BR P DIV SPAN TABLE THEAD TBODY TR TH TD'.split(' '));
+function cleanDoc(html) {
+  const t = document.createElement('template'), box = document.createElement('div'); t.innerHTML = html;
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) return; if (c.nodeType !== 1 || /^(script|style|iframe|object|embed|template|noscript|svg|math)$/i.test(c.tagName)) { c.remove(); return; }
+    walk(c); if (!DOC_TAGS.has(c.tagName)) { c.replaceWith(...c.childNodes); return; }
+    const nw = c.className === 'nw'; [...c.attributes].forEach(a => c.removeAttribute(a.name)); if (nw) c.className = 'nw';
+  });
+  walk(t.content); box.append(t.content); return box.innerHTML;
+}
 function report(end, full) {
   const all = P.filter(onP), pfWas = S.pf; S.pf = 'all'; MEMO = new Map();
   const W = daysOf(end - 6, 7), V = daysOf(end - 13, 7), A = agg(all, W), B = agg(all, V), per = PERIODS.find(p => p.a <= end && p.b >= end), i = PERIODS.indexOf(per), K = { a: per.a * DAY, b: Math.min((end + 1) * DAY, NOW0), d0: per.a, d1: end }, Kp = i ? { a: PERIODS[i - 1].a * DAY, b: (PERIODS[i - 1].a + end - per.a + 1) * DAY } : null, X = agg(all, K), Y = Kp && agg(all, Kp), vs = (a, b, w) => a === b ? `和${w}持平` : `较${w} ${chg(a, b)[0]}`;
@@ -917,7 +936,7 @@ document.addEventListener('click', e => {
   ACT[act](el.dataset.v, el); render(); if (pend !== null) { $('.scroll').scrollTop = pend; pend = null; }
 });
 document.addEventListener('input', e => {
-  const t = e.target, f = t.dataset.f; if (t.dataset.doc) { S.rep.html = t.innerHTML; return; }
+  const t = e.target, f = t.dataset.f; if (t.dataset.doc) { S.rep.html = cleanDoc(t.innerHTML); return; }
   if (!f) return; if (f in S.form) { S.form[f] = t.value; return; } S[f] = t.value; if (e.isComposing || !['q', 'admq'].includes(f)) return; S.pg = {}; render();
 });
 document.addEventListener('compositionend', e => { if (['q', 'admq'].includes(e.target.dataset.f)) { S.pg = {}; render(); } });
